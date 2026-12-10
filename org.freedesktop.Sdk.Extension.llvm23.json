@@ -157,7 +157,7 @@
         "config-opts": [
           "-DLLVM_DEFAULT_TARGET_TRIPLE=i386-unknown-linux-gnu",
           "-DLLVM_TARGETS_TO_BUILD='X86;AMDGPU;ARM;Mips;NVPTX;WebAssembly'"
-        ]
+        ],
         "env": {
           "CC": "clang",
           "CXX": "clang++"
