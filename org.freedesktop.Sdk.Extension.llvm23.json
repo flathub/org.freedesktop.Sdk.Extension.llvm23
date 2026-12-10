@@ -149,7 +149,7 @@
       "buildsystem": "cmake-ninja",
       "subdir": "llvm-32bit",
       "builddir": true,
-      "only-aches": [
+      "only-arches": [
         "x86_64"
       ],
       "build-options": {
