@@ -143,6 +143,65 @@
         "llvm-sources.json"
       ]
     },
+    /* This is used for out-of-runtime builds of Mesa. The only file they need is libLLVM. */
+    {
+      "name": "llvm-32bit",
+      "buildsystem": "cmake-ninja",
+      "subdir": "llvm-32bit",
+      "builddir": true,
+      "only-aches": [
+        "x86_64"
+      ],
+      "build-options": {
+        "prepend-path": "/usr/lib/sdk/llvm23/llvm-stage1/bin",
+        "config-opts": [
+          "-DLLVM_DEFAULT_TARGET_TRIPLE=i386-unknown-linux-gnu",
+          "-DLLVM_TARGETS_TO_BUILD='X86;AMDGPU;ARM;Mips;NVPTX;WebAssembly'"
+        ]
+        "env": {
+          "CC": "clang",
+          "CXX": "clang++"
+        },
+        "ldflags": "-Wl,--disable-new-dtags"
+      },
+      "config-opts": [
+        "-DCMAKE_BUILD_TYPE=RelWithDebInfo",
+        "-DCMAKE_C_FLAGS_RELWITHDEBINFO='-DNDEBUG'",
+        "-DCMAKE_CXX_FLAGS_RELWITHDEBINFO='-DNDEBUG'",
+        "-DLLVM_TABLEGEN=/usr/lib/sdk/llvm23/llvm-stage1/bin/llvm-tblgen",
+        "-DCMAKE_AR=/usr/lib/sdk/llvm23/llvm-stage1/bin/llvm-ar",
+        "-DCMAKE_RANLIB=/usr/lib/sdk/llvm23/llvm-stage1/bin/llvm-ranlib",
+        "-DLLVM_ENABLE_PROJECTS='clang;clang-tools-extra;lld;lldb'",
+        "-DLLVM_ENABLE_RUNTIMES='compiler-rt'",
+        "-DLLVM_BUILD_LLVM_DYLIB:BOOL=ON",
+        "-DLLVM_ENABLE_LLD:BOOL=ON",
+        "-DLLVM_LINK_LLVM_DYLIB:BOOL=ON",
+        "-DLLVM_LIBDIR_SUFFIX=''",
+        "-DLLVM_ENABLE_FFI:BOOL=ON",
+        "-DLLVM_ENABLE_RTTI:BOOL=ON",
+        "-DLLVM_INCLUDE_TESTS:BOOL=OFF",
+        "-DLLVM_INCLUDE_EXAMPLES:BOOL=OFF",
+        "-DLLVM_INCLUDE_UTILS:BOOL=ON",
+        "-DLLVM_INSTALL_UTILS:BOOL=ON",
+        "-DLLVM_INCLUDE_DOCS:BOOL=OFF",
+        "-DLLVM_TOOL_LLVM_EXEGESIS_BUILD:BOOL=OFF",
+        "-DLLVM_BINUTILS_INCDIR=/usr/include",
+        "-DCLANG_LINK_CLANG_DYLIB=ON",
+        "-DLLDB_USE_SYSTEM_SIX:BOOL=ON",
+        "-DLLDB_ENABLE_PYTHON:BOOL=ON",
+        "-DLLDB_ENABLE_CURSES:BOOL=ON",
+        "-DCURSES_NEED_NCURSES=ON",
+        "-Wno-dev"
+      ],
+      "cleanup": [
+        "/include/clang-tidy",
+        "/include/lld",
+        "/lib/cmake/lld"
+      ],
+      "sources": [
+        "llvm-sources.json"
+      ]
+    },
     {
       "name": "scripts",
       "buildsystem": "simple",
