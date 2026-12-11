@@ -6,6 +6,10 @@
   "sdk": "org.freedesktop.Sdk",
   "runtime-version": "26.08",
   "separate-locales": false,
+  "sdk-extensions": [
+    "org.freedesktop.Sdk.Compat.i386",
+    "org.freedesktop.Sdk.Extension.toolchain-i386"
+  ],
   "build-options": {
     "prefix": "/usr/lib/sdk/llvm23",
     "cflags": "-g0",
@@ -104,6 +108,77 @@
           "CXX": "clang++"
         },
         "ldflags": "-Wl,--disable-new-dtags"
+      },
+      "config-opts": [
+        "-DCMAKE_BUILD_TYPE=RelWithDebInfo",
+        "-DCMAKE_C_FLAGS_RELWITHDEBINFO='-DNDEBUG'",
+        "-DCMAKE_CXX_FLAGS_RELWITHDEBINFO='-DNDEBUG'",
+        "-DLLVM_TABLEGEN=/usr/lib/sdk/llvm23/llvm-stage1/bin/llvm-tblgen",
+        "-DCMAKE_AR=/usr/lib/sdk/llvm23/llvm-stage1/bin/llvm-ar",
+        "-DCMAKE_RANLIB=/usr/lib/sdk/llvm23/llvm-stage1/bin/llvm-ranlib",
+        "-DLLVM_ENABLE_PROJECTS='clang;clang-tools-extra;lld;lldb'",
+        "-DLLVM_ENABLE_RUNTIMES='compiler-rt'",
+        "-DLLVM_BUILD_LLVM_DYLIB:BOOL=ON",
+        "-DLLVM_ENABLE_LLD:BOOL=ON",
+        "-DLLVM_LINK_LLVM_DYLIB:BOOL=ON",
+        "-DLLVM_LIBDIR_SUFFIX=''",
+        "-DLLVM_ENABLE_FFI:BOOL=ON",
+        "-DLLVM_ENABLE_RTTI:BOOL=ON",
+        "-DLLVM_INCLUDE_TESTS:BOOL=OFF",
+        "-DLLVM_INCLUDE_EXAMPLES:BOOL=OFF",
+        "-DLLVM_INCLUDE_UTILS:BOOL=ON",
+        "-DLLVM_INSTALL_UTILS:BOOL=ON",
+        "-DLLVM_INCLUDE_DOCS:BOOL=OFF",
+        "-DLLVM_TOOL_LLVM_EXEGESIS_BUILD:BOOL=OFF",
+        "-DLLVM_BINUTILS_INCDIR=/usr/include",
+        "-DCLANG_LINK_CLANG_DYLIB=ON",
+        "-DLLDB_USE_SYSTEM_SIX:BOOL=ON",
+        "-DLLDB_ENABLE_PYTHON:BOOL=ON",
+        "-DLLDB_ENABLE_CURSES:BOOL=ON",
+        "-DCURSES_NEED_NCURSES=ON",
+        "-Wno-dev"
+      ],
+      "cleanup": [
+        "/include/clang-tidy",
+        "/include/lld",
+        "/lib/cmake/lld"
+      ],
+      "sources": [
+        "llvm-sources.json"
+      ]
+    },
+    /* This is used for out-of-runtime builds of Mesa. The only files they need are libLLVM and libclang. */
+    {
+      "name": "llvm-32bit",
+      "buildsystem": "cmake-ninja",
+      "subdir": "llvm",
+      "builddir": true,
+      "only-arches": [
+        "x86_64"
+      ],
+      "build-options": {
+        "prefix": "/usr/lib/sdk/llvm23/llvm-32bit",
+        "prepend-path": "/usr/lib/sdk/llvm23/llvm-stage1/bin:/usr/lib/sdk/llvm23/bin:/usr/lib/sdk/toolchain-i386/bin",
+	"prepend-pkg-config-path": "/usr/lib/i386-linux-gnu/pkgconfig",
+	"prepend-ld-library-path": "/usr/lib/i386-linux-gnu",
+        "config-opts": [
+          "-DLLVM_DEFAULT_TARGET_TRIPLE=i386-unknown-linux-gnu",
+          "-DLLVM_TARGETS_TO_BUILD='X86;AMDGPU;ARM;Mips;NVPTX;WebAssembly'",
+	  "-DCMAKE_LIBRARY_ARCHITECTURE=i386-linux-gnu",
+	  "-DLLVM_HOST_TRIPLE=i386-unknown-linux-gnu",
+	  /* error in nsan when building, so don't bother */
+	  "-DCOMPILER_RT_BUILD_NSAN=OFF"
+        ],
+        "env": {
+          "CC": "clang",
+          "CXX": "clang++",
+          "AR": "i686-unknown-linux-gnu-ar",
+          "STRIP": "i686-unknown-linux-gnu-strip",
+          "PKG_CONFIG_PATH": "/usr/lib/i386-linux-gnu/pkgconfig"
+        },
+        "ldflags": "-m32 -Wl,--disable-new-dtags -L/usr/lib/i386-linux-gnu",
+        "cflags": "-m32 -g0",
+        "cxxflags": "-m32 -g0"
       },
       "config-opts": [
         "-DCMAKE_BUILD_TYPE=RelWithDebInfo",
