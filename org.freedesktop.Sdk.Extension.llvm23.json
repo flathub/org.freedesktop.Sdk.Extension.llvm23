@@ -147,13 +147,14 @@
     {
       "name": "llvm-32bit",
       "buildsystem": "cmake-ninja",
-      "subdir": "llvm-32bit",
+      "subdir": "llvm",
       "builddir": true,
       "only-arches": [
         "x86_64"
       ],
       "build-options": {
-        "prepend-path": "/usr/lib/sdk/llvm23/llvm-stage1/bin",
+        "prefix": "/usr/lib/sdk/llvm23/llvm-32bit",
+        "prepend-path": "/usr/lib/sdk/llvm23/llvm-stage1/bin:/usr/lib/sdk/llvm23/bin",
         "config-opts": [
           "-DLLVM_DEFAULT_TARGET_TRIPLE=i386-unknown-linux-gnu",
           "-DLLVM_TARGETS_TO_BUILD='X86;AMDGPU;ARM;Mips;NVPTX;WebAssembly'"
